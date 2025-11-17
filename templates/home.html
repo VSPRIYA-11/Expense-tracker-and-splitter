@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Expense Tracker</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <div class="container py-4">
+    <h1>Home</h1>
+    <input type="text" id="username" placeholder="Enter Username" class="form-control mb-3" />
+
+    <h4>Track Expense</h4>
+    <input type="text" id="trackDesc" placeholder="Description" class="form-control mb-2" />
+    <input type="number" id="trackAmt" placeholder="Amount" class="form-control mb-2" />
+    <button class="btn btn-primary mb-3" onclick="addExpense()">Add Expense</button>
+
+    <h4>Split Expense</h4>
+    <input type="text" id="splitWith" placeholder="Split With (comma separated)" class="form-control mb-2" />
+    <input type="number" id="splitAmt" placeholder="Total Amount" class="form-control mb-2" />
+    <button class="btn btn-success mb-3" onclick="splitExpense()">Split Expense</button>
+
+    <h4>Smart Budget Split</h4>
+    <textarea id="smartNames" placeholder="Enter names and their money (e.g., Alice:500,Bob:1000)" class="form-control mb-2"></textarea>
+    <input type="number" id="smartTotal" placeholder="Total Expense to Split" class="form-control mb-2" />
+    <button class="btn btn-warning mb-3" onclick="smartSplit()">Smart Split</button>
+
+    <div id="smartResult" class="card p-3"></div>
+    <div id="homeLog"></div>
+  </div>
+  <script src="script.js"></script>
+  <button class="btn btn-secondary" id="toggle-theme" title="Toggle Light/Dark Mode">🌞/🌙</button>
+
+</body>
+</html>

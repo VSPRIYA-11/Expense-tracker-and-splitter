@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .summary-boxes {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 40px;
+    }
+    .summary-boxes div {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      width: 45%;
+    }
+    .chart-container {
+      margin: 30px auto;
+      max-width: 500px;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    #toggle-theme {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container text-center py-5">
+    <h1 class="mb-4">💰 Expense Tracker</h1>
+
+    <!-- Navigation Buttons -->
+    <div class="d-grid gap-3 mb-5">
+      <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">🏠 Go to Home</a>
+      <a href="{{ url_for('tracker') }}" class="btn btn-success btn-lg">📆 View Daily Expenses</a>
+      <a href="{{ url_for('calendar') }}" class="btn btn-warning btn-lg">📅 View Calendar</a>
+      <a href="{{ url_for('monthly') }}" class="btn btn-info btn-lg">📊 Monthly Summary</a>
+      <a href="{{ url_for('calculator') }}" class="btn btn-dark btn-lg">🧮 Add Transaction</a>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="summary-boxes">
+      <div>
+        <h3>Today's Income</h3>
+        <p id="total-income">₹0</p>
+      </div>
+      <div>
+        <h3>Today's Expense</h3>
+        <p id="total-expense">₹0</p>
+      </div>
+    </div>
+
+    <!-- Chart Section -->
+    <div class="chart-container">
+      <h3>📊 Income vs Expense (Today)</h3>
+      <canvas id="statsChart" width="300" height="200"></canvas>
+    </div>
+  </div>
+
+  <button class="btn btn-secondary" id="toggle-theme" title="Toggle Light/Dark Mode">🌞/🌙</button>
+
+  <script>
+    let chart;
+    function updateSummary() {
+      const data = JSON.parse(localStorage.getItem("dailyExpenses")) || [];
+      const today = new Date().toLocaleDateString();
+      let income = 0, expense = 0;
+
+      data.forEach(item => {
+        if (item.date === today) {
+          if (item.type === "income") income += item.amount;
+          else expense += item.amount;
+        }
+      });
+
+      document.getElementById("total-income").innerText = `₹${income}`;
+      document.getElementById("total-expense").innerText = `₹${expense}`;
+      drawChart(income, expense);
+    }
+
+    function drawChart(income, expense) {
+      const ctx = document.getElementById("statsChart").getContext("2d");
+      if (chart) chart.destroy();
+
+      chart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Income', 'Expense'],
+          datasets: [{
+            label: "Today's Stats",
+            data: [income, expense],
+            backgroundColor: ['#2ecc71', '#e74c3c']
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { position: 'bottom' }
+          }
+        }
+      });
+    }
+
+    updateSummary();
+  </script>
+</body>
+</html>

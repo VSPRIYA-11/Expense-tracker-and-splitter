@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calendar</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="light">
+  <div class="container py-4">
+    <h1 class="mb-3">📅 Calendar View</h1>
+    <input type="month" id="monthPicker" class="form-control mb-3" onchange="renderCalendar()" />
+    <div id="calendarView" class="row row-cols-7 g-2"></div>
+    <div id="selectedDateDetails" class="mt-4"></div>
+  </div>
+
+  <button class="btn btn-secondary" id="toggle-theme" title="Toggle Light/Dark Mode" style="position: fixed; bottom: 20px; right: 20px;">🌞/🌙</button>
+
+  <script>
+    function renderCalendar() {
+      const monthPicker = document.getElementById("monthPicker");
+      const calendar = document.getElementById("calendarView");
+      const details = document.getElementById("selectedDateDetails");
+      const [year, month] = monthPicker.value.split("-");
+      const firstDay = new Date(year, month - 1, 1);
+      const lastDay = new Date(year, month, 0).getDate();
+
+      calendar.innerHTML = "";
+
+      // Fill blank spaces before 1st day
+      for (let i = 0; i < firstDay.getDay(); i++) {
+        const blank = document.createElement("div");
+        blank.className = "col";
+        calendar.appendChild(blank);
+      }
+
+      for (let day = 1; day <= lastDay; day++) {
+        const cell = document.createElement("div");
+        cell.className = "col border rounded p-2 text-center bg-light";
+        cell.innerText = day;
+        cell.style.cursor = "pointer";
+        cell.onclick = () => {
+          details.innerHTML = `<strong>Date:</strong> ${day}-${month}-${year}<br/><em>(Feature to show expenses on this day coming soon)</em>`;
+        };
+        calendar.appendChild(cell);
+      }
+    }
+  </script>
+</body>
+</html>

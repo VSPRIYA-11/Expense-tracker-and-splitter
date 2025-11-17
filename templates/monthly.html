@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Monthly Summary</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>📆 Monthly Summary</h2>
+    <ul id="monthly-list"></ul>
+    <a href="index.html"><button>⬅ Back to Home</button></a>
+  </div>
+
+  <script>
+    const list = document.getElementById("monthly-list");
+    const data = JSON.parse(localStorage.getItem("dailyExpenses")) || [];
+
+    const monthly = {};
+
+    data.forEach(item => {
+      const key = `${item.month} ${item.year}`;
+      if (!monthly[key]) monthly[key] = { income: 0, expense: 0 };
+      if (item.type === "income") monthly[key].income += item.amount;
+      else monthly[key].expense += item.amount;
+    });
+
+    const keys = Object.keys(monthly);
+    if (keys.length === 0) {
+      list.innerHTML = '<li>No entries found.</li>';
+    } else {
+      keys.forEach(key => {
+        const li = document.createElement("li");
+        li.textContent = `${key}: Income ₹${monthly[key].income}, Expense ₹${monthly[key].expense}`;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

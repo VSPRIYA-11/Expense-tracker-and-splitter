@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Money Manager Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .calculator-box {
+      display: flex;
+      flex-direction: column;
+      max-width: 400px;
+      margin: auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    #calc-screen {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.5rem;
+      text-align: right;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .buttons-grid button {
+      padding: 15px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      background: #dff0ea;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buttons-grid button:hover {
+      background: #a3e4d7;
+    }
+
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-fields input,
+    .form-fields select,
+    .form-fields button {
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .form-fields button {
+      background-color: #00ff6a;
+      color: white;
+      border: none;
+    }
+
+    .form-fields button:hover {
+      background-color: #00ff6a;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="calculator-box">
+    <h2>🧮 Quick Expense/Income Entry</h2>
+    <input type="text" id="calc-screen" placeholder="Enter amount" readonly>
+
+    <div class="buttons-grid">
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button onclick="press('+')">+</button>
+
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('-')">-</button>
+
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('*')">*</button>
+
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="press('/')">/</button>
+
+      <button onclick="clearCalc()" style="grid-column: span 4;">Clear</button>
+    </div>
+
+    <div class="form-fields">
+      <input type="text" id="note" placeholder="Note (e.g. Lunch)">
+      <select id="type">
+        <option value="expense">Expense</option>
+        <option value="income">Income</option>
+      </select>
+      <button onclick="addTransaction()">Add Transaction</button>
+    </div>
+  </div>
+
+  <script>
+    function press(val) {
+      document.getElementById("calc-screen").value += val;
+    }
+
+    function calculate() {
+      try {
+        document.getElementById("calc-screen").value = eval(document.getElementById("calc-screen").value);
+      } catch (e) {
+        alert("Invalid expression");
+      }
+    }
+
+    function clearCalc() {
+      document.getElementById("calc-screen").value = '';
+    }
+
+    function addTransaction() {
+      const amount = document.getElementById("calc-screen").value;
+      const note = document.getElementById("note").value;
+      const type = document.getElementById("type").value;
+
+      if (amount === '' || isNaN(amount)) {
+        alert("Please enter a valid amount.");
+        return;
+      }
+
+      alert(`${type.toUpperCase()} of ₹${amount} for "${note}" added!`);
+
+      // Clear input fields
+      document.getElementById("calc-screen").value = '';
+      document.getElementById("note").value = '';
+    }
+  </script>
+
+</body>
+</html>
